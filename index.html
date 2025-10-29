@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Te invito a mis 30 - Gariel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg"></div>
+  <main class="card">
+    <h1 class="neon led">Te invito a mis 30 - Gariel</h1>
+    <p class="subtitle">La vamos a pasar súper · 27/12 desde las 21 hs</p>
+    <p class="info">Traer vajilla completa · Confirmá hasta el 25/12</p>
+
+    <div class="actions">
+      <a id="btn-yes" class="btn btn-yes" target="_blank" rel="noreferrer">✅ Sí, asisto</a>
+      <a id="btn-no" class="btn btn-no" target="_blank" rel="noreferrer">❌ No, no asisto</a>
+    </div>
+
+    <div class="music-row">
+      <button id="play-music" class="small-btn">🎵 Reproducir música (si subís MP3)</button>
+      <a id="open-spotify" class="link-btn" target="_blank" rel="noreferrer">Abrir en Spotify</a>
+    </div>
+
+    <section class="suggest">
+      <div class="suggest-col">
+        <h3>🎧 Canciones para la fiesta</h3>
+        <div class="input-row">
+          <input id="fiesta-input" placeholder="Nombre - Artista">
+          <button id="fiesta-send" class="small-btn">Enviar</button>
+        </div>
+        <ul id="fiesta-list" class="list"></ul>
+      </div>
+      <div class="suggest-col">
+        <h3>🎤 Canciones para karaoke</h3>
+        <div class="input-row">
+          <input id="karaoke-input" placeholder="Nombre - Artista">
+          <button id="karaoke-send" class="small-btn">Enviar</button>
+        </div>
+        <ul id="karaoke-list" class="list"></ul>
+      </div>
+    </section>
+
+    <footer class="foot">
+      Invitación: Gariel Ezequiel Camusso · Compartí el enlace o el QR
+    </footer>
+  </main>
+
+  <audio id="site-audio" preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

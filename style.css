@@ -1,0 +1,54 @@
+/* Azul neón - estilo para invitación */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+:root{
+  --bg1:#001021;
+  --neon1:#00d4ff;
+  --neon2:#00a3ff;
+  --card: rgba(0,0,0,0.45);
+  --glass: rgba(255,255,255,0.03);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Montserrat,system-ui,Arial;background:linear-gradient(180deg,#000814 0%, #001021 60%);color:#e6f7ff}
+.bg{position:fixed;inset:0;overflow:hidden;}
+.bg::before{content:'';position:absolute;left:-10%;top:-10%;width:120%;height:120%;
+  background:radial-gradient(circle at 20% 20%, rgba(0,212,255,0.06), transparent 8%),
+             radial-gradient(circle at 80% 80%, rgba(0,163,255,0.05), transparent 12%);
+  filter:blur(48px);transform:scale(1.05);animation:pan 14s linear infinite;}
+@keyframes pan{0%{transform:translateY(0) scale(1.05)}50%{transform:translateY(-6%) scale(1.08)}100%{transform:translateY(0) scale(1.05)}}
+
+/* card */
+.card{max-width:820px;margin:40px auto;padding:28px;border-radius:18px;background:linear-gradient(180deg,rgba(0,0,0,0.55),rgba(0,0,0,0.32));border:1px solid rgba(0,163,255,0.08);box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+.neon{font-size:38px;margin:0;text-align:center;color:#e7faff;letter-spacing:0.5px}
+.subtitle{text-align:center;margin-top:8px;color:#cdecff;opacity:0.9}
+.info{text-align:center;margin-top:6px;color:#9fdcff;opacity:0.85}
+
+/* led effect */
+.led{position:relative;display:inline-block;padding:6px 12px}
+.led::after{content:'';position:absolute;inset:0;border-radius:8px;
+  box-shadow:0 0 18px rgba(0,212,255,0.18),0 0 48px rgba(0,163,255,0.12) inset;
+  z-index:-1;opacity:1;animation:blink 2.6s linear infinite}
+@keyframes blink{0%{filter:brightness(0.95)}50%{filter:brightness(1.25)}100%{filter:brightness(0.95)}}
+
+/* actions */
+.actions{display:flex;gap:12px;justify-content:center;margin-top:16px}
+.btn{padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none;display:inline-block}
+.btn-yes{background:linear-gradient(90deg,var(--neon1),var(--neon2));color:#001014;box-shadow:0 8px 30px rgba(0,163,255,0.14)}
+.btn-no{background:linear-gradient(90deg,#ff7a7a,#ff5757);color:#fff;box-shadow:0 8px 30px rgba(255,87,87,0.08)}
+
+/* music and suggestions */
+.music-row{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:16px}
+.small-btn{padding:8px 12px;border-radius:9px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.03);cursor:pointer;color:#e6fbff}
+.link-btn{padding:8px 12px;border-radius:9px;border:1px solid rgba(0,212,255,0.12);color:var(--neon1);text-decoration:none;font-weight:700}
+
+/* suggestions layout */
+.suggest{display:flex;gap:18px;margin-top:20px;flex-wrap:wrap;justify-content:center}
+.suggest-col{flex:1;min-width:260px;background:var(--glass);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+.input-row{display:flex;gap:8px;margin-top:8px}
+.input-row input{flex:1;padding:8px;border-radius:8px;border:0;background:rgba(255,255,255,0.02);color:#dff8ff}
+.list{list-style:none;padding:8px;margin:8px 0 0 0;max-height:160px;overflow:auto}
+
+/* footer */
+.foot{text-align:center;margin-top:18px;color:#aeecff;opacity:0.85;font-size:13px}
+
+/* responsive */
+@media(max-width:640px){.card{margin:18px;padding:16px}.neon{font-size:28px}}
